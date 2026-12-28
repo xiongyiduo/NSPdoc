@@ -44,3 +44,10 @@
     ```
     nsp rna <PDB_FILE> -format
     ```
+
+- Decompose RNA into templates
+    ```
+    nsp decompose <PDB_FILE> <dir-to-store-template> [-ss <ss_str>] [-n <hinge_number>] [-extra_option]
+    ```
+
+    *Extra_option: `None`: output loop and helix templates and `-full`: output FHL templates which are loop templates with full heilces on them*

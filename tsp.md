@@ -172,3 +172,81 @@
     ```
 
     *The file in the list of <LIST_FILE> contains the name of the structure to cluster.*
+
+8.  Use the Script to run 3dRNA_DNA:
+    ```
+
+    sh YOUR_PATH_TO_NSP/run.sh -par job.par
+    ```
+
+    *Params in job.par:*
+    <table border="2" >
+        <tr>
+            <th width="25%" align=left>Key</th>
+            <th align=left>Value</th>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_jobid</td>
+            <td align=left>1J4Y</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_version</td>
+            <td align=left>2.0.0</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_lib_version</td>
+            <td align=left>3dRNA-Lib1</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>name</td>
+            <td align=left>1J4Y</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_mol_type</td>
+            <td align=left>rna [dna]</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_rna_type</td>
+            <td align=left>linear [circular]</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_routine</td>
+            <td align=left>assemble [optimize]</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>seq</td>
+            <td align=left>GGGGAUUGAAAAUCCCC</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>ss</td>
+            <td align=left>((((((.....))))))</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_pred_ss</td>
+            <td align=left>no</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>num</td>
+            <td align=left>5</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>num_samplings</td>
+            <td align=left>1</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>loop_building</td>
+            <td align=left>partial_bires</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>_minimize</td>
+            <td align=left>yes</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>constraints_type</td>
+            <td align=left>none</td>
+        </tr>
+        <tr>
+            <td width="25%" align=left>init [an option in optimize]</td>
+            <td align=left>1J4Y.ass.pdb</td>
+        </tr>
+    </table>
