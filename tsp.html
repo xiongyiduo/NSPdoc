@@ -279,12 +279,16 @@
 <li><p>Use the &#x201C;assemble&#x201D; module of nsp to carry out assembly. The user needs to input the command below on the command line:</p>
 <ul>
 <li><p>For linear RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/RNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt;
+<pre><code>
+YOUR_PATH_TO_NSP/RNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt;
 </code></pre></li>
 <li><p>For Circular RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -circ 1
+<pre><code>
+YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -circ 1
 </code></pre></li>
-<li>For DNA:<pre><code>YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -circ 0 -t DNA
+<li><p>For DNA:</p>
+<pre><code>
+YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp assemble -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -circ 0 -t DNA
 </code></pre></li>
 </ul>
 <p><em>This will generate a set of structure files named <code>&lt;JOB_NAME&gt;.pred&lt;N&gt;.pdb</code>, where <code>&lt;N&gt;</code> represents the value from 1 to <code>&lt;NUMBER_OF_PREDICTIONS&gt;</code>. <code>&lt;SEQUENCE&gt;</code> is the sequence of RNA or DNA. <code>&lt;SECONDARY_STRUCTURE&gt;</code> is the dot-bracket notation of the 2D structure, and must be in quotes.</em></p>
@@ -292,10 +296,12 @@
 <li><p>Use the &#x201C;sample&#x201D; module of NSP to carry on sampling. The user needs to input the command below on the command line:</p>
 <ul>
 <li><p>For linear RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/RNA/nsp sample -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -num_samplings &lt;NUMBER_OF_SAMPLING&gt;
+<pre><code>
+YOUR_PATH_TO_NSP/RNA/nsp sample -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -num_samplings &lt;NUMBER_OF_SAMPLING&gt;
 </code></pre></li>
 <li><p>For Circular RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp sample -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -num_samplings &lt;NUMBER_OF_SAMPLING&gt; -circ 1
+<pre><code>
+YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp sample -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -n &lt;NUMBER_OF_PREDICTIONS&gt; -num_samplings &lt;NUMBER_OF_SAMPLING&gt; -circ 1
 </code></pre></li>
 </ul>
 <p><em>This will sample <code>&lt;NUMBER_OF_SAMPLING&gt;</code> structural models and cluster them into <code>&lt;NUMBER_OF_PREDICTIONS&gt;</code> clusters. Then it will generate a structure file for each cluster named <code>&lt;JOB_NAME&gt;.pred&lt;N&gt;.pdb</code>, where <code>&lt;N&gt;</code> represents the value from 1 to <code>&lt;NUMBER_OF_PREDICTIONS&gt;</code>.</em></p>
@@ -303,13 +309,16 @@
 <li><p>Use the &#x201C;opt&#x201D; module of NSP to carry out optimization. The user needs to input the command below on the command line:</p>
 <ul>
 <li><p>For linear RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/RNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;]
+<pre><code>
+YOUR_PATH_TO_NSP/RNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;]
 </code></pre></li>
 <li><p>For Circular RNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;] -circ 1
+<pre><code>
+YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;] -circ 1
 </code></pre></li>
 <li><p>For DNA:</p>
-<pre><code>YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;] -circ 0 -t DNA
+<pre><code>
+YOUR_PATH_TO_NSP/cirRNA_and_DNA/nsp opt -name &lt;JOB_NAME&gt; -seq &lt;SEQUENCE&gt; -ss &quot;&lt;SECONDARY_STRUCTURE&gt;&quot; -init &lt;INITIAL_PDB_FILE&gt;  [-dca &lt;DCA_FILE&gt;] / [-seed &lt;SEED&gt;] / [-&lt;constraints|c&gt; &lt;CONSTRAINTS_FILE&gt;] / [-queue &lt;QUEUE&gt;] -circ 0 -t DNA
 </code></pre></li>
 </ul>
 <p><em>The optimization is based on the simulated annealing Monte Carlo algorithm. For speed, we use the coarse-grained model that represents a residue by six pseudo atoms: P (representing the phosphate group), C1&#x2019;, C4&#x2019; (representing the sugar ring), C2, C4, and C6 (representing the base). This will generate a structure file named <code>&lt;JOB_NAME&gt;.traj.p1.pdb</code>.</em></p>
@@ -393,16 +402,19 @@
 </table>
 </li>
 <li><p>Use the &#x201C;traj cluster&#x201D; module of NSP to cluster trajector. The user needs to input the command below on the command line:</p>
-<pre><code>YOUR_PATH_TO_NSP/RNA/nsp traj cluster &lt;JOB_NAME&gt;.traj.p1.pdb -prefix &lt;JOB_NAME&gt;.cluster -k &lt;NUMBER_OF_CLUSTERS&gt; -aa -o clusters.out -bin &lt;BIN_SIZE&gt;
+<pre><code>
+YOUR_PATH_TO_NSP/RNA/nsp traj cluster &lt;JOB_NAME&gt;.traj.p1.pdb -prefix &lt;JOB_NAME&gt;.cluster -k &lt;NUMBER_OF_CLUSTERS&gt; -aa -o clusters.out -bin &lt;BIN_SIZE&gt;
 </code></pre><p><em>This will generate a set of structure files after cluster named <code>&lt;JOB_NAME&gt;.cluster.&lt;N&gt;.center.pdb</code> and <code>&lt;JOB_NAME&gt;.cluster.&lt;N&gt;.lowest.pdb</code>, where <code>&lt;N&gt;</code> represents the value from 1 to <code>&lt;NUMBER_OF_CLUSTERS&gt;</code>. <code>&lt;JOB_NAME&gt;</code>.traj.p1.pdb is the result of &#x201C;opt&#x201D; module. <code>&lt;BIN_SIZE&gt;</code> is the size of the step when reading the model of <code>&lt;JOB_NAME&gt;.traj.p1.pdb</code>. the default value of <code>&lt;BIN_SIZE&gt;</code> is 1.</em></p>
 </li>
 <li><p>Add a step &#x201C;Default&#x201D; to estimate whether the predicted nucleic acid molecule  structure need optimize. Firstly use &#x201C;assemble&#x201D; module of NSP, besides the structure file, it will also generate a log file named <code>&lt;JOB_NAME&gt;.p1.log</code>. Then the user needs to input the command below on the command line:</p>
 <ul>
 <li><p>For linear RNA:</p>
-<pre><code>python YOUR_PATH_TO_NSP/RNA/perfect_temp.py -i &lt;JOB_NAME&gt;.p1.log -p &#x201C;YOUR_PATH_TO_NSP/Lib/&#x201D;
+<pre><code>
+python YOUR_PATH_TO_NSP/RNA/perfect_temp.py -i &lt;JOB_NAME&gt;.p1.log -p &#x201C;YOUR_PATH_TO_NSP/Lib/&#x201D;
 </code></pre></li>
 <li><p>For Circular RNA and DNA:</p>
-<pre><code>python YOUR_PATH_TO_NSP/cirRNA_and_DNA/perfect_temp.py -i &lt;JOB_NAME&gt;.p1.log -p &#x201C;YOUR_PATH_TO_NSP/Lib/&#x201D;
+<pre><code>
+python YOUR_PATH_TO_NSP/cirRNA_and_DNA/perfect_temp.py -i &lt;JOB_NAME&gt;.p1.log -p &#x201C;YOUR_PATH_TO_NSP/Lib/&#x201D;
 </code></pre></li>
 </ul>
 <p><em>If the answer is &#x201C;True&#x201D;, it means the predicted structure is already prefect. Otherwise, the user needs to use &#x201C;opt&#x201D; module of NSP to optimize the predicted structure.</em></p>
@@ -414,6 +426,81 @@
 <li><p>Score multiple structures using the &#x201C;score&#x201D; module of NSP. The user needs to input the below command in the command line:</p>
 <pre><code>YOUR_PATH_TO_NSP/RNA/nsp score -s:l &lt;LIST_FILE&gt;
 </code></pre><p><em>The file in the list of <list_file> contains the name of the structure to cluster.</list_file></em></p>
+</li>
+<li><p>Use the Script to run 3dRNA_DNA:</p>
+<pre><code>
+sh YOUR_PATH_TO_NSP/run.sh -par job.par
+</code></pre><p><em>Params in job.par:</em></p>
+<table border="2">
+    <tr>
+        <th width="25%" align="left">Key</th>
+        <th align="left">Value</th>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_jobid</td>
+        <td align="left">1J4Y</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_version</td>
+        <td align="left">2.0.0</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_lib_version</td>
+        <td align="left">3dRNA-Lib1</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">name</td>
+        <td align="left">1J4Y</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_mol_type</td>
+        <td align="left">rna [dna]</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_rna_type</td>
+        <td align="left">linear [circular]</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_routine</td>
+        <td align="left">assemble [optimize]</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">seq</td>
+        <td align="left">GGGGAUUGAAAAUCCCC</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">ss</td>
+        <td align="left">((((((.....))))))</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_pred_ss</td>
+        <td align="left">no</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">num</td>
+        <td align="left">5</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">num_samplings</td>
+        <td align="left">1</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">loop_building</td>
+        <td align="left">partial_bires</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">_minimize</td>
+        <td align="left">yes</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">constraints_type</td>
+        <td align="left">none</td>
+    </tr>
+    <tr>
+        <td width="25%" align="left">init [an option in optimize]</td>
+        <td align="left">1J4Y.ass.pdb</td>
+    </tr>
+</table>
 </li>
 </ol>
 
@@ -459,7 +546,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Tertiary Structure Prediction","level":"1.5","depth":1,"next":{"title":"Direct Coupling Analysis","level":"1.6","depth":1,"path":"DCA.md","ref":"DCA.md","articles":[]},"previous":{"title":"Secondary Structure Prediction","level":"1.4","depth":1,"path":"ssp.md","ref":"ssp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","code","livereload"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"search-pro":{},"code":{"copyButtons":true},"livereload":{},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Yiduo Xiong","lang":"English","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"NSP","gitbook":"*","description":"NSP (Nucleic acids Structure Prediction project) is a software application developed by us, suitable for nucleic acid structure prediction."},"file":{"path":"tsp.md","mtime":"2023-02-26T12:57:11.268Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2023-03-01T06:43:54.517Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Tertiary Structure Prediction","level":"1.5","depth":1,"next":{"title":"Direct Coupling Analysis","level":"1.6","depth":1,"path":"DCA.md","ref":"DCA.md","articles":[]},"previous":{"title":"Secondary Structure Prediction","level":"1.4","depth":1,"path":"ssp.md","ref":"ssp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","code"],"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"pluginsConfig":{"search-pro":{},"code":{"copyButtons":true},"highlight":{},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false}},"theme":"default","author":"Yiduo Xiong","lang":"English","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"NSP","gitbook":"*","description":"NSP (Nucleic acids Structure Prediction project) is a software application developed by us, suitable for nucleic acid structure prediction."},"file":{"path":"tsp.md","mtime":"2026-12-28T11:14:06.880Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-28T11:14:52.590Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>
@@ -478,10 +565,6 @@
     
         
         <script src="gitbook/gitbook-plugin-code/plugin.js"></script>
-        
-    
-        
-        <script src="gitbook/gitbook-plugin-livereload/plugin.js"></script>
         
     
         
