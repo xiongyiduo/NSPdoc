@@ -21,7 +21,12 @@ jobs:
         run: npm install -g gitbook-cli
 
       - name: Fix graceful-fs
-        run: sed -i 's/if (cb) cb.apply(this, arguments)/if (typeof cb === "function") cb.apply(this, arguments)/' /opt/hostedtoolcache/node/12.22.12/x64/lib/node_modules/gitbook-cli/node_modules/npm/node_modules/graceful-fs/polyfills.js
+        run: |
+          GF_PATH="$(npm root -g)/gitbook-cli/node_modules/npm/node_modules/graceful-fs/polyfills.js"
+          sed -i 's/if (cb) cb.apply(this, arguments)/if (typeof cb === "function") cb.apply(this, arguments)/' "$GF_PATH"
+
+      - name: Pre-install GitBook
+        run: gitbook fetch 3.2.3
 
       - name: Build GitBook
         run: gitbook build . _book
