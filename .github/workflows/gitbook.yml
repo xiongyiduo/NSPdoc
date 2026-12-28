@@ -15,7 +15,7 @@ jobs:
       - name: Build GitBook with Docker
         run: |
           docker run --rm -v ${{ github.workspace }}:/doc -w /doc node:10 \
-            sh -c "npm install -g gitbook-cli@2.3.2 && gitbook build . _book"
+            sh -c "npm install -g gitbook-cli@2.3.2 && gitbook install && gitbook build . _book"
 
       - name: Verify _book
         run: ls -la _book
