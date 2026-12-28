@@ -12,24 +12,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 12
-        uses: actions/setup-node@v4
-        with:
-          node-version: '12'
-
-      - name: Install GitBook CLI
-        run: npm install -g gitbook-cli
-
-      - name: Fix graceful-fs
+      - name: Build GitBook with Docker
         run: |
-          GF_PATH="$(npm root -g)/gitbook-cli/node_modules/npm/node_modules/graceful-fs/polyfills.js"
-          sed -i 's/if (cb) cb.apply(this, arguments)/if (typeof cb === "function") cb.apply(this, arguments)/' "$GF_PATH"
+          docker run --rm -v ${{ github.workspace }}:/doc -w /doc node:10 \
+            sh -c "npm install -g gitbook-cli@2.3.2 && gitbook build . _book"
 
-      - name: Pre-install GitBook
-        run: gitbook fetch 3.2.3
-
-      - name: Build GitBook
-        run: gitbook build . _book
+      - name: Verify _book
+        run: ls -la _book
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
